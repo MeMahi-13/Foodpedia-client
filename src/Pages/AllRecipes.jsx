@@ -9,18 +9,28 @@ const AllRecipes = () => {
   const [filteredRecipes, setFilteredRecipes] = useState([]);
   const [cuisineFilter, setCuisineFilter] = useState("All");
 
-  // Fetch recipes once
+  // Fetch recipes and immediately apply filter
   useEffect(() => {
     fetch('https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes')
       .then(res => res.json())
       .then(data => {
         const sorted = data.sort((a, b) => (b.likes || 0) - (a.likes || 0));
         setRecipes(sorted);
+
+        // Apply current filter after fetching
+        if (cuisineFilter === "All") {
+          setFilteredRecipes(sorted);
+        } else {
+          const filtered = sorted.filter(recipe =>
+            recipe.cuisine?.toLowerCase() === cuisineFilter.toLowerCase()
+          );
+          setFilteredRecipes(filtered);
+        }
       })
       .catch(err => console.error("Fetch error:", err));
   }, []);
 
-  // Apply filter every time `cuisineFilter` or `recipes` changes
+  // Apply filter when user selects new cuisine
   useEffect(() => {
     if (cuisineFilter === "All") {
       setFilteredRecipes(recipes);
@@ -30,7 +40,7 @@ const AllRecipes = () => {
       );
       setFilteredRecipes(filtered);
     }
-  }, [cuisineFilter, recipes]);
+  }, [cuisineFilter]);
 
   return (
     <section className="dark:bg-black px-6 md:px-20 py-12 bg-[#F9FFF3] min-h-screen">
