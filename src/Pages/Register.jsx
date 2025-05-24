@@ -42,7 +42,7 @@ const Register = () => {
       .then((result) => {
         const user = result.user;
 
-        fetch("http://localhost:3000/users", {
+        fetch("https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json"

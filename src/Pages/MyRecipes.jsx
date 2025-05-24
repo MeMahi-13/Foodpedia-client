@@ -8,10 +8,10 @@ const MyRecipes = () => {
   const [recipes, setRecipes] = useState([]);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
 
-
+  
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/recipes?email=${user.email}`)
+      fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes?email=${user.email}`)
         .then(res => res.json())
         .then(data => setRecipes(data));
     }
@@ -28,7 +28,7 @@ const MyRecipes = () => {
       confirmButtonText: "Yes, delete it!"
     }).then(result => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/recipes/${id}`, { method: "DELETE" })
+        fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes/${id}`, { method: "DELETE" })
           .then(res => res.json())
           .then(() => {
             setRecipes(prev => prev.filter(r => r._id !== id));
@@ -38,9 +38,9 @@ const MyRecipes = () => {
     });
   };
 
-
+  
   const handleUpdateRecipe = (updatedData) => {
-    fetch(`http://localhost:3000/recipes/${selectedRecipe._id}`, {
+    fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes/${selectedRecipe._id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedData),
@@ -49,8 +49,8 @@ const MyRecipes = () => {
       .then(() => {
         Swal.fire("Updated!", "Recipe updated successfully.", "success");
         setSelectedRecipe(null);
-
-        fetch(`http://localhost:3000/recipes?email=${user.email}`)
+    
+        fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes?email=${user.email}`)
           .then(res => res.json())
           .then(data => setRecipes(data));
       });
@@ -76,7 +76,7 @@ const MyRecipes = () => {
         </div>
       ))}
 
-
+  
       <UpdateRecipeModal
         isOpen={!!selectedRecipe}
         onClose={() => setSelectedRecipe(null)}

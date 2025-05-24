@@ -9,7 +9,7 @@ const RecipeDetails = () => {
     const [liked, setLiked] = useState(false);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/recipes/${id}`)
+        fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes/${id}`)
             .then(res => res.json())
             .then(data => {
                 setRecipe(data);
@@ -29,7 +29,7 @@ const RecipeDetails = () => {
         setLikeCount(newLikes);
         setLiked(true);
 
-        fetch(`http://localhost:3000/recipes/${id}/like`, {
+        fetch(`https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes/${id}/like`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"

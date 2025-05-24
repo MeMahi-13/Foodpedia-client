@@ -5,9 +5,10 @@ const AllRecipes = () => {
   const [recipes, setRecipes] = useState([]);
 
   useEffect(() => {
-  fetch('http://localhost:3000/recipes') 
+  fetch('https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes') 
     .then(res => res.json())
     .then(data => {
+      
       const sorted = data.sort((a, b) => (b.likes || 0) - (a.likes || 0));
       setRecipes(sorted);
     })

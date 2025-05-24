@@ -28,7 +28,7 @@ const navigate = useNavigate();
   
     newRecipe.likes = parseInt(newRecipe.likes) || 0;
 
-    fetch("http://localhost:3000/recipes", {
+    fetch("https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes", {
       method: "POST",
       headers: {
         "content-type": "application/json",

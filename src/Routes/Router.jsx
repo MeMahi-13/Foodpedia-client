@@ -8,7 +8,7 @@ import Login from "../Pages/Login";
 import MyRecipes from "../Pages/MyRecipes";
 import RecipeDetails from "../Pages/RecipeDetails";
 import Register from "../Pages/Register";
-import PrivateRoute from "../Provider/PrivateRoute"; // ✅ Import your PrivateRoute
+import PrivateRoute from "../Provider/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -17,7 +17,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch("http://localhost:3000/recipes"),
+        loader: () => fetch("https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes"),
         element: <Home />,
       },
       {
