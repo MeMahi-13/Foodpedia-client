@@ -17,7 +17,6 @@ const Register = () => {
     const formData = new FormData(form);
     const { photo, password, ...userProfile } = Object.fromEntries(formData.entries());
 
-    
     if (name.length < 5) {
       setNameError("Name should be more than 5 characters");
       return;
@@ -25,7 +24,6 @@ const Register = () => {
       setNameError("");
     }
 
-    
     const hasUppercase = /[A-Z]/.test(password);
     const hasLowercase = /[a-z]/.test(password);
     const isLongEnough = password.length >= 6;
@@ -37,17 +35,14 @@ const Register = () => {
       setPasswordError("");
     }
 
-    
     createUser(email, password)
       .then((result) => {
         const user = result.user;
 
         fetch("https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(userProfile)
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userProfile),
         })
           .then((res) => res.json())
           .then((data) => {
@@ -57,7 +52,7 @@ const Register = () => {
                 icon: "success",
                 title: "Your account is created successfully!",
                 showConfirmButton: false,
-                timer: 1500
+                timer: 1500,
               });
             }
           });
@@ -72,9 +67,7 @@ const Register = () => {
             setUser(user);
           });
       })
-      .catch((error) => {
-        alert(error.message);
-      });
+      .catch((error) => alert(error.message));
   };
 
   const handleGoogleSignIn = () => {
@@ -83,44 +76,89 @@ const Register = () => {
         setUser(result.user);
         navigate("/");
       })
-      .catch((error) => {
-        console.error("Google sign-in error:", error);
-      });
+      .catch((error) => console.error("Google sign-in error:", error));
   };
 
   return (
-    <div className="flex justify-center min-h-screen items-center">
-      <div className="card bg-base-100 w-full max-w-sm shadow-2xl py-5">
-        <h2 className="font-semibold text-2xl text-center">Register your account</h2>
-        <form onSubmit={handleRegister} className="card-body">
-          <fieldset className="fieldset">
-            <label className="label">Name</label>
-            <input name="name" type="text" className="input" placeholder="Name" required />
-            {nameError && <p className="text-xs text-error">{nameError}</p>}
+    <div className="flex justify-center items-center min-h-screen bg-[#fffbea] dark:bg-[#1e1e1e] px-4">
+      <div className="bg-white dark:bg-[#2e2e2e] rounded-2xl shadow-lg w-full max-w-md p-8 space-y-6">
+        <h2 className="text-3xl font-bold text-center text-[#2E7D32] dark:text-[#A5D6A7]">
+          Register Your Account
+        </h2>
 
-            <label className="label">Photo URL</label>
-            <input name="photo" type="text" className="input" placeholder="Photo URL" required />
+        <form onSubmit={handleRegister} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Name</label>
+            <input
+              name="name"
+              type="text"
+              required
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white"
+              placeholder="Your full name"
+            />
+            {nameError && <p className="text-red-500 text-sm mt-1">{nameError}</p>}
+          </div>
 
-            <label className="label">Email</label>
-            <input name="email" type="email" className="input" placeholder="Email" required />
+          <div>
+            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Photo URL</label>
+            <input
+              name="photo"
+              type="text"
+              required
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white"
+              placeholder="https://example.com/photo.jpg"
+            />
+          </div>
 
-            <label className="label">Password</label>
-            <input name="password" type="password" className="input" placeholder="Password" required />
-            {passwordError && <p className="text-xs text-error">{passwordError}</p>}
+          <div>
+            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Email</label>
+            <input
+              name="email"
+              type="email"
+              required
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white"
+              placeholder="you@example.com"
+            />
+          </div>
 
-            <button type="submit" className="btn btn-neutral mt-4">Register</button>
+          <div>
+            <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Password</label>
+            <input
+              name="password"
+              type="password"
+              required
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white"
+              placeholder="Create a password"
+            />
+            {passwordError && <p className="text-red-500 text-sm mt-1">{passwordError}</p>}
+          </div>
 
-            <p className="font-semibold text-center pt-5">
-              Already Have An Account?{" "}
-              <Link className="text-secondary" to="/auth/login">Login</Link>
-            </p>
-          </fieldset>
+          <button
+            type="submit"
+            className="w-full py-2 bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-semibold rounded-lg transition-all"
+          >
+            Register
+          </button>
+
+          <p className="text-center text-sm font-medium text-gray-700 dark:text-gray-300 pt-3">
+            Already have an account?{" "}
+            <Link to="/auth/login" className="text-yellow-300 hover:underline">
+              Login
+            </Link>
+          </p>
         </form>
 
-        <div className="text-center px-8">
-          <div className="divider">OR</div>
-          <button onClick={handleGoogleSignIn} className="btn btn-outline w-full">
-            <img src="https://img.icons8.com/color/16/google-logo.png" className="mr-2" alt="Google icon" />
+        <div className="text-center">
+          <div className="divider dark:divider-neutral">OR</div>
+          <button
+            onClick={handleGoogleSignIn}
+            className="text-black dark:text-white w-full flex items-center justify-center gap-2 py-2 border border-gray-300 dark:border-gray-500 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+          >
+            <img
+              src="https://img.icons8.com/color/20/google-logo.png"
+              alt="Google"
+              className="w-5 h-5"
+            />
             Continue with Google
           </button>
         </div>
