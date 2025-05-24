@@ -8,9 +8,18 @@ const AllRecipes = () => {
   const [recipes, setRecipes] = useState([]);
   const [filteredRecipes, setFilteredRecipes] = useState([]);
   const [cuisineFilter, setCuisineFilter] = useState("All");
-  const location = useLocation(); // 🔁 Use location to re-trigger on route change
+  const location = useLocation(); 
+ useEffect(() => {
+   if (cuisineFilter === "All") {
+     setFilteredRecipes(recipes);
+   } else {
+     const filtered = recipes.filter(
+       recipe => recipe?.cuisine?.toLowerCase() === cuisineFilter.toLowerCase()
+     );
+     setFilteredRecipes(filtered);
+   }
+ }, [cuisineFilter, recipes]);
 
-  // 🔄 Fetch on mount or route change
   useEffect(() => {
     fetch('https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes')
       .then(res => res.json())
@@ -19,25 +28,15 @@ const AllRecipes = () => {
         setRecipes(sorted);
       })
       .catch(err => console.error("Fetch error:", err));
-  }, [location.pathname]); // 🔁 ensures fetch on navigation to this page
+  }, [location.pathname]);
 
-  // 🔍 Filter by cuisine
-  useEffect(() => {
-    if (cuisineFilter === "All") {
-      setFilteredRecipes(recipes);
-    } else {
-      const filtered = recipes.filter(
-        recipe => recipe?.cuisine?.toLowerCase() === cuisineFilter.toLowerCase()
-      );
-      setFilteredRecipes(filtered);
-    }
-  }, [cuisineFilter, recipes]);
+
 
   return (
     <section className="dark:bg-black px-6 md:px-20 py-12 bg-[#F9FFF3] min-h-screen">
       <h1 className="text-4xl font-bold text-center text-[#2E7D32] mb-6">All Recipes</h1>
 
-      {/* Filter Dropdown */}
+  
       <div className="mb-8 text-right">
         <select
           value={cuisineFilter}
