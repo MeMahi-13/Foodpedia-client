@@ -40,7 +40,7 @@ const Banner = () => {
           <p className="text-lg text-gray-700 dark:text-gray-100">
             Discover delicious recipes, connect with passionate chefs, and share your creations with the world!
           </p>
-         <Link to="/allRecipes"> <button className="mt-4 px-6 py-3 bg-[#388E3C] hover:bg-[#2E7D32] text-white font-semibold rounded-xl shadow-md transition-all duration-300">
+         <Link to="/allRecipes"> <button className=" mt-4 px-6 py-3 bg-[#388E3C] hover:bg-[#2E7D32] dark:hover:bg-yellow-300 dark:bg-white dark:text-green-700 text-white font-semibold rounded-xl shadow-md transition-all duration-300">
             Explore Recipes
           </button></Link>
         </div>
