@@ -57,9 +57,10 @@ const MyRecipes = () => {
   };
 
   return (
+    <div className="bg-green-100 dark:bg-base-200">
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-5">
       {recipes.map(recipe => (
-        <div key={recipe._id} className="card bg-white dark:bg-gray-800 p-5 rounded shadow">
+        <div key={recipe._id} className="card bg-white text-black dark:text-white dark:bg-gray-800 p-5 rounded shadow">
           <img src={recipe.image} className="h-40 w-full object-cover rounded mb-3" alt={recipe.title} />
           <h2 className="text-xl font-bold">{recipe.title}</h2>
           <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
@@ -83,6 +84,7 @@ const MyRecipes = () => {
         recipe={selectedRecipe}
         onSubmit={handleUpdateRecipe}
       />
+    </div>
     </div>
   );
 };

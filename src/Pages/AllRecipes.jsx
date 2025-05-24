@@ -45,6 +45,7 @@ const AllRecipes = () => {
           </div>
         ))}
       </div>
+      
     </section>
   );
 };

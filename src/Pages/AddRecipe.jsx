@@ -138,7 +138,7 @@ const AddRecipe = () => {
                     type="checkbox"
                     name="categories"
                     value={cat}
-                    className="bg-blue-50 border border-black  checkbox checkbox-sm"
+                    className="bg-blue-50 border checked:bg-green-600 checked:border-green-600 border-black  checkbox checkbox-sm"
                   />
                   <span>{cat}</span>
                 </label>

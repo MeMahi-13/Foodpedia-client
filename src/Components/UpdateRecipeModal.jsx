@@ -37,7 +37,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
           <div>
             <label htmlFor="title" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Title</label>
             <input
-              className="input input-bordered w-full dark:bg-gray-800 dark:text-white"
+              className="input bg-blue-50 text-black input-bordered w-full dark:bg-gray-800 dark:text-white"
               name="title"
               id="title"
               defaultValue={recipe.title}
@@ -48,7 +48,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
           <div>
             <label htmlFor="ingredients" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Ingredients</label>
             <textarea
-              className="textarea textarea-bordered w-full dark:bg-gray-800 dark:text-white"
+              className="textarea textarea-bordered w-full bg-blue-50 text-black dark:bg-gray-800 dark:text-white"
               name="ingredients"
               id="ingredients"
               defaultValue={recipe.ingredients}
@@ -59,7 +59,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
           <div>
             <label htmlFor="instructions" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Instructions</label>
             <textarea
-              className="textarea textarea-bordered w-full dark:bg-gray-800 dark:text-white"
+              className="textarea textarea-bordered w-full bg-blue-50 text-black dark:bg-gray-800 dark:text-white"
               name="instructions"
               id="instructions"
               defaultValue={recipe.instructions}
@@ -70,7 +70,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
           <div>
             <label htmlFor="cuisine" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Cuisine</label>
             <input
-              className="input input-bordered w-full dark:bg-gray-800 dark:text-white"
+              className="input input-bordered w-full bg-blue-50 text-black dark:bg-gray-800 dark:text-white"
               name="cuisine"
               id="cuisine"
               defaultValue={recipe.cuisine}
@@ -81,7 +81,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
           <div>
             <label htmlFor="prepTime" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Preparation Time (minutes)</label>
             <input
-              className="input input-bordered w-full dark:bg-gray-800 dark:text-white"
+              className="input input-bordered w-full bg-blue-50 text-black dark:bg-gray-800 dark:text-white"
               name="prepTime"
               id="prepTime"
               type="number"
@@ -105,7 +105,7 @@ const UpdateRecipeModal = ({ isOpen, onClose, recipe, onSubmit }) => {
                         ? recipe.categories.includes(cat)
                         : recipe.categories?.split?.(",").includes(cat)
                     }
-                    className="checkbox checkbox-sm"
+                    className="checkbox checked:bg-green-600 checked:border-green-600  checkbox-sm border-2"
                   />
                   <span>{cat}</span>
                 </label>

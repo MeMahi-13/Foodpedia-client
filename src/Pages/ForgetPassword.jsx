@@ -51,7 +51,7 @@ const ForgetPassword = () => {
             <input
               name="email"
               type="email"
-              className="input bg-blue-50 border-2 border-black input-bordered"
+              className="input bg-blue-50 text-black border-2 border-black input-bordered"
               placeholder="Your email"
               required
               value={email}

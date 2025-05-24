@@ -21,7 +21,19 @@ const Login = () => {
         navigate(location.state?.from?.pathname || "/");
       })
       .catch((error) => {
-        setError(error.code);
+  switch (error.code) {
+    case "auth/invalid-email":
+      setError("Invalid email format.");
+      break;
+    case "auth/user-not-found":
+      setError("No account found with this email.");
+      break;
+    case "auth/wrong-password":
+      setError("Incorrect password. Please try again.");
+      break;
+    default:
+      setError("Login failed. Please try again.");
+  }
       });
   };
 
