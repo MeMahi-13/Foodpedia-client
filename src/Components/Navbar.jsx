@@ -8,7 +8,7 @@ const Navbar = () => {
 
   return (
     <div className="navbar bg-white dark:bg-[#1B4332] shadow-md px-4 text-[#2E7D32] dark:text-[#bbe1a5] transition-colors duration-300">
-      {/* Navbar Start */}
+      
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -40,10 +40,10 @@ const Navbar = () => {
       {/* Navbar Center */}
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-medium">
-          <li><Link to="/" className="hover:text-[#388E3C]">Home</Link></li>
-          <li><Link to="/allRecipes" className="hover:text-[#388E3C]">All Recipes</Link></li>
-          <li><Link to="/addRecipe" className="hover:text-[#388E3C]">Add Recipe</Link></li>
-          <li><Link to="/myRecipes" className="hover:text-[#388E3C]">My Recipes</Link></li>
+          <li><Link to="/" className="hover:bg-green-700 hover:text-white">Home</Link></li>
+          <li><Link to="/allRecipes" className="hover:bg-green-700 hover:text-white">All Recipes</Link></li>
+          <li><Link to="/addRecipe" className="hover:bg-green-700 hover:text-white">Add Recipe</Link></li>
+          <li><Link to="/myRecipes" className="hover:bg-green-700 hover:text-white">My Recipes</Link></li>
         </ul>
       </div>
 
