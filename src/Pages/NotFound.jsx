@@ -1,10 +1,11 @@
-import { AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
+import useTitle from "../Components/useTitle";
 
 const NotFound = () => {
+        useTitle("Foodpedia | 404");
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white text-black dark:bg-[#2e3130] dark:text-white px-6 transition-all">
-      <AlertTriangle className="w-20 h-20 text-red-500 dark:text-yellow-400 mb-6" />
+      <img src="" alt="" />
       <h1 className="text-5xl font-extrabold mb-4 text-center">Oops! Something went wrong.</h1>
       <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 text-center max-w-xl">
         The page you’re looking for doesn’t exist or has been moved. Let’s get you back on track.

@@ -3,8 +3,10 @@ import { Fade } from "react-awesome-reveal";
 import { Link, useLoaderData } from "react-router-dom"; // fixed typo from 'react-router'
 import Banner from "../Components/Banner";
 import RecipeCard from "../Components/RecipeCard";
+import useTitle from "../Components/useTitle";
 
 const Home = () => {
+      useTitle("Foodpedia | Home");
   const recipes = useLoaderData();
 
   // Get top 6 recipes by likes

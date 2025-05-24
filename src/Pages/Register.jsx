@@ -1,9 +1,11 @@
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import useTitle from "../Components/useTitle";
 import { AuthContext } from "../Context/AuthContext";
 
 const Register = () => {
+      useTitle("Foodpedia | Register");
   const { createUser, setUser, updateUser, signInWithGoogle } = useContext(AuthContext);
   const [nameError, setNameError] = useState("");
   const [passwordError, setPasswordError] = useState("");

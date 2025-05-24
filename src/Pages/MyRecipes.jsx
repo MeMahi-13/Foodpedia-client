@@ -1,9 +1,11 @@
 import { useContext, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import UpdateRecipeModal from "../Components/UpdateRecipeModal";
+import useTitle from "../Components/useTitle";
 import { AuthContext } from "../Context/AuthContext";
 
 const MyRecipes = () => {
+      useTitle("Foodpedia | MyRecipes");
   const { user } = useContext(AuthContext);
   const [recipes, setRecipes] = useState([]);
   const [selectedRecipe, setSelectedRecipe] = useState(null);

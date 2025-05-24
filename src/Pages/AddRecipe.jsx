@@ -1,9 +1,11 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import useTitle from "../Components/useTitle";
 import { AuthContext } from "../Context/AuthContext";
 
 const AddRecipe = () => {
+    useTitle("Foodpedia | AddRecipe");
   const { user } = useContext(AuthContext); 
   const navigate = useNavigate();
 

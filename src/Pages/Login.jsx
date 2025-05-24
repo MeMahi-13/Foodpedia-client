@@ -1,8 +1,10 @@
 import { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import useTitle from "../Components/useTitle";
 import { AuthContext } from "../Context/AuthContext";
 
 const Login = () => {
+      useTitle("Foodpedia | Login");
   const [error, setError] = useState("");
   const { signIn } = useContext(AuthContext);
   const location = useLocation();

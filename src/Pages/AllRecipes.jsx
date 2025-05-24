@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import useTitle from '../Components/useTitle';
 
 const AllRecipes = () => {
+      useTitle("Foodpedia | AllRecipe");
   const [recipes, setRecipes] = useState([]);
 
   useEffect(() => {

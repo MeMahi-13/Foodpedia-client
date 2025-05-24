@@ -1,9 +1,12 @@
 import { sendPasswordResetEmail } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import useTitle from "../Components/useTitle";
 import { auth } from "../Firebase/firebase.config";
 
+
 const ForgetPassword = () => {
+        useTitle("Foodpedia | ForgetPassword");
   const location = useLocation();
   const [email, setEmail] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
