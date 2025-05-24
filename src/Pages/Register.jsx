@@ -142,7 +142,7 @@ const Register = () => {
 
           <p className="text-center text-sm font-medium text-gray-700 dark:text-gray-300 pt-3">
             Already have an account?{" "}
-            <Link to="/auth/login" className="text-yellow-300 hover:underline">
+            <Link to="/auth/login" className="text-pink-700 hover:underline">
               Login
             </Link>
           </p>
@@ -152,7 +152,7 @@ const Register = () => {
           <div className="divider dark:divider-neutral">OR</div>
           <button
             onClick={handleGoogleSignIn}
-            className="text-black dark:text-white w-full flex items-center justify-center gap-2 py-2 border border-gray-300 dark:border-gray-500 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+            className="text-black dark:text-white w-full flex items-center justify-center gap-2 py-2 border border-gray-300 dark:border-gray-500 rounded-lg text-sm font-medium hover:bg-green-200 cursor-pointer dark:hover:bg-gray-700 transition"
           >
             <img
               src="https://img.icons8.com/color/20/google-logo.png"

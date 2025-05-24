@@ -20,7 +20,7 @@ const Footer = () => {
 
     {/* Social Media */}
     <div>
-      <h4 className="text-lg font-semibold text-[#123524] mb-2">Follow Us</h4>
+      <h4 className="text-lg font-semibold text-[#123524] dark:text-white mb-2">Follow Us</h4>
       <div className="flex gap-4">
         <a href="https://www.facebook.com/profile.php?id=61576264030650" className="text-[#123524]  dark:text-white ">
           <i className="fab fa-facebook fa-lg"></i>
