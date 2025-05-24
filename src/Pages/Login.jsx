@@ -56,9 +56,9 @@ const Login = () => {
           </div>
 
           <div className="text-right">
-            <a className="text-sm text-[#2E7D32] hover:underline dark:text-[#A5D6A7]" href="#">
+<Link to="/auth/forgetPassword" className="text-sm text-[#2E7D32] hover:underline dark:text-[#A5D6A7]">
               Forgot password?
-            </a>
+            </Link>
           </div>
 
           {error && <p className="text-red-500 text-sm text-center">{error}</p>}

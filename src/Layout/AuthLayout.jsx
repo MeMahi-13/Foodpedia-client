@@ -3,7 +3,7 @@ import Navbar from "../Components/Navbar";
 
 const AuthLayout = () => {
   return (
-    <div className="bg-green-50 dark:bg-base-200 min-h-screen">
+    <div className="bg-white dark:bg-base-200 min-h-screen">
       <Navbar></Navbar>
         <Outlet></Outlet>
     </div>

@@ -1,12 +1,35 @@
-# React + Vite
+# Foodpedia 🍽️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Foodpedia** is a modern recipe book web app that allows users to explore, add, update, and manage recipes. Built with React, Firebase Authentication, and Tailwind CSS (with DaisyUI), the app supports dark mode, animations, private routes, and more.
 
-Currently, two official plugins are available:
+## 🔗 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[🌐 View Foodpedia Live](https://foodpedia-9599a.web.app/)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Features
+
+- 🔐 User authentication (Login / Register / Password Reset)
+- 🧑‍🍳 Add, update, and delete your own recipes
+- 🍲 Browse all public recipes
+- ❤️ Like and view top liked recipes
+- 🌙 Dark mode toggle
+- 🔎 Search and filter recipes
+- 🔒 Private routes for user-only content
+- 🎨 Stylish UI using Tailwind CSS + DaisyUI
+- 🎬 Animations with Lottie, React Awesome Reveal
+- ✅ Responsive design
+
+---
+
+## 🛠️ Tech Stack
+
+- **React**
+- **React Router**
+- **Firebase Auth**
+- **Tailwind CSS + DaisyUI**
+- **Lottie React**
+- **React Simple Typewriter**
+- **React Tooltip**
+- **React Awesome Reveal**

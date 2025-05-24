@@ -32,7 +32,7 @@ const Navbar = () => {
             <li><Link to="/myRecipes" className="hover:text-green-700">My Recipes</Link></li>
           </ul>
         </div>
-        <Link to="/" className="btn btn-ghost text-2xl font-extrabold tracking-tight text-[#2E7D32] dark:text-[#ffffff]">
+        <Link to="/" className=" text-2xl font-extrabold tracking-tight text-[#2E7D32] dark:text-[#ffffff]">
           Foodpedia
         </Link>
       </div>

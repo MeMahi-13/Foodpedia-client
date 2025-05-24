@@ -1,4 +1,4 @@
-
+import { Link } from "react-router";
 const Footer = () => {
   return (
     
@@ -7,7 +7,12 @@ const Footer = () => {
 
     {/* Website Info */}
     <div>
-      <h3 className="text-2xl font-bold text-[#123524]  dark:text-white ">Foodpedia</h3>
+     <Link to="/">
+  <h3 className="text-2xl font-bold text-[#123524] dark:text-white hover:underline">
+    Foodpedia
+  </h3>
+</Link>
+
       <p className="text-[#123524]  dark:text-white mt-2">Your ultimate recipe book—Cook. Eat. Share.</p>
     </div>
 

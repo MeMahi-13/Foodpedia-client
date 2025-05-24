@@ -3,6 +3,7 @@ import AuthLayout from "../Layout/AuthLayout";
 import HomeLayout from "../Layout/HomeLayout";
 import AddRecipe from "../Pages/AddRecipe";
 import AllRecipes from "../Pages/AllRecipes";
+import ForgetPassword from "../Pages/ForgetPassword";
 import Home from "../Pages/Home";
 import Login from "../Pages/Login";
 import MyRecipes from "../Pages/MyRecipes";
@@ -63,6 +64,10 @@ export const router = createBrowserRouter([
       {
         path: "register",
         element: <Register />,
+      },
+      {
+        path: "forgetPassword",
+        element: <ForgetPassword/>
       },
     ],
   },
