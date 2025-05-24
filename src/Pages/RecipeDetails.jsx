@@ -69,8 +69,8 @@ const RecipeDetails = () => {
                 </button>
             </div>
             <div className="flex gap-10">
-                <p className="border-3 rounded-md p-2 border-b-amber-400 border-t-orange-800 "><strong>Cuisine:</strong> {recipe.cuisine}</p>
-                <p className=" rounded-md border-3 border-b-blue-900 p-2"><strong>Preparation Time:</strong> {recipe.prepTime}
+                <p className="border-3 rounded-md p-2 border-amber-400 "><strong>Cuisine:</strong> {recipe.cuisine}</p>
+                <p className=" rounded-md border-3 border-green-400 p-2"><strong>Preparation Time:</strong> {recipe.prepTime}
                     minutes</p>
             </div>
 

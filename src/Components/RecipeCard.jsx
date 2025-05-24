@@ -26,7 +26,7 @@ const RecipeCard = ({ recipe }) => {
           <p className="text-sm">Cuisine: <span className="italic">{cuisine || "N/A"}</span></p>
           <p className="text-sm">❤️ {likes} Likes</p>
           <Link to={`/recipe/${_id}`}>
-            <button className="mt-2 btn btn-sm bg-pink-600 hover:bg-pink-700 text-white">
+            <button className="mt-2 btn btn-sm bg-yellow-600 hover:bg-green-700 text-white">
               View Details
             </button>
           </Link>

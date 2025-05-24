@@ -22,16 +22,13 @@ const Footer = () => {
     <div>
       <h4 className="text-lg font-semibold text-[#123524] mb-2">Follow Us</h4>
       <div className="flex gap-4">
-        <a href="#" className="text-[#123524]  dark:text-white hover:text-white">
+        <a href="https://www.facebook.com/profile.php?id=61576264030650" className="text-[#123524]  dark:text-white ">
           <i className="fab fa-facebook fa-lg"></i>
         </a>
-        <a href="#" className="text-[#123524]  dark:text-white hover:text-white">
-          <i className="fab fa-twitter fa-lg"></i>
-        </a>
-        <a href="#" className="text-[#123524]  dark:text-white hover:text-white">
+        <a href="https://www.instagram.com" className="text-[#123524]  dark:text-white">
           <i className="fab fa-instagram fa-lg"></i>
         </a>
-        <a href="#" className="text-[#123524] hover:text-white">
+        <a href="https://www.youtube.com" className="text-[#123524] dark:text-white">
           <i className="fab fa-youtube fa-lg"></i>
         </a>
       </div>
