@@ -33,7 +33,6 @@ const AllRecipes = () => {
               className="w-full h-40 object-cover rounded-md mb-3"
             />
             <h3 className="text-xl font-semibold text-[#33691E]">{recipe.title}</h3>
-            <p className="text-sm text-gray-600 mt-1">👨‍🍳 By: {recipe.chef}</p>
             <p className="text-sm text-gray-600">❤️ Likes: {recipe.likes}</p>
             <p className="text-sm text-gray-600">🕒 Time: {recipe.prepTime} mins</p>
 
