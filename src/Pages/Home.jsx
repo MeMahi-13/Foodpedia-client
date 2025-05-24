@@ -1,3 +1,4 @@
+import { BadgeCheck, ChefHat, Compass } from "lucide-react";
 import { Fade } from "react-awesome-reveal";
 import { useLoaderData } from "react-router";
 import Banner from "../Components/Banner";
@@ -13,7 +14,7 @@ const Home = () => {
 
       {/* Discover Section */}
       <div className="p-5 my-10 text-center">
-        <h1 className="font-extrabold text-4xl md:text-5xl mb-4 text-[#2E7D32] dark:text-[#A5D6A7] transition-colors">
+        <h1 className="font-bold text-4xl md:text-5xl mb-4 text-[#2E7D32] dark:text-[#A5D6A7] transition-colors">
           Discover Every Flavor
         </h1>
         <p className="text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
@@ -31,34 +32,52 @@ const Home = () => {
       </div>
 
       {/* Why Choose Us Section */}
-      <div className="">
-      <section className="py-20 px-6 md:px-20 bg-[#E8F5E9] dark:bg-[#36704d] text-center transition-all duration-500">
-        <h2 className="text-3xl font-bold text-[#2E7D32] dark:text-[#A5D6A7] mb-6">
-          Why Choose Our Recipe Book?
-        </h2>
-        <p className="max-w-3xl mx-auto text-gray-700 dark:text-gray-300 mb-10">
-          We believe food connects people! From home cooks to professional chefs, everyone contributes their unique flavor.
-        </p>
-        <div className="flex justify-center gap-10 flex-wrap">
-          {[
-            { title: "330+ Chefs", desc: "Our community is growing every day!" },
-            { title: "Verified Recipes", desc: "Every recipe is tested and reviewed." },
-            { title: "Easy to Use", desc: "Clean design and fast search experience." }
-          ].map((item, index) => (
-            <div key={index} className="bg-white dark:bg-[#68cb61] text-black dark:text-white p-6 rounded-full shadow-md w-60 transition-colors">
-              <h3 className="text-2xl font-bold text-[#ffffff] dark:text-[#eaff00] mb-2">
-                {item.title}
-              </h3>
-              <p>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
+
+
+<section className="py-20 px-6 md:px-20 bg-[#E8F5E9] dark:bg-[#36704d] text-center transition-all duration-500">
+  <h2 className="text-3xl font-bold text-[#2E7D32] dark:text-[#A5D6A7] mb-6">
+    Why Choose Our Recipe Book?
+  </h2>
+  <p className="max-w-3xl mx-auto text-gray-700 dark:text-gray-300 mb-10">
+    We believe food connects people! From home cooks to professional chefs, everyone contributes their unique flavor.
+  </p>
+  <div className="flex justify-center gap-10 flex-wrap">
+    {[
+      {
+        title: "330+ Chefs",
+        desc: "Our community is growing every day!",
+        icon: <ChefHat className="w-10 h-10 text-[#2E7D32] dark:text-[#eaff00] mb-4 mx-auto" />,
+      },
+      {
+        title: "Verified Recipes",
+        desc: "Every recipe is tested and reviewed.",
+        icon: <BadgeCheck className="w-10 h-10 text-[#2E7D32] dark:text-[#eaff00] mb-4 mx-auto" />,
+      },
+      {
+        title: "Easy to Use",
+        desc: "Clean design and fast search experience.",
+        icon: <Compass className="w-10 h-10 text-[#2E7D32] dark:text-[#eaff00] mb-4 mx-auto" />,
+      },
+    ].map((item, index) => (
+      <div
+        key={index}
+        className="bg-white dark:bg-[#68cb61] text-black dark:text-white p-6 rounded-3xl shadow-md w-60 transition-colors"
+      >
+        {item.icon}
+        <h3 className="text-xl font-bold text-[#2E7D32] dark:text-[#eaff00] mb-2">
+          {item.title}
+        </h3>
+        <p className="text-sm">{item.desc}</p>
       </div>
+    ))}
+  </div>
+</section>
+
 
       {/* Community Section */}<div className="">
-      <section className="py-16 px-6 md:px-20 bg-[#0e2417] dark:bg-[#c8e6c9] text-white dark:text-[#1a3b2e] text-center transition-all duration-500">
-        <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-[#A5D6A7] dark:text-[#1B5E20]">
+      <section className="py-16 px-6 md:px-20 bg-[#4c8249] dark:bg-[#c8e6c9] text-white dark:text-[#1a3b2e] text-center transition-all duration-500">
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-white dark:text-[#1B5E20]">
           Join Our Cooking Community
         </h2>
         <p className="max-w-2xl mx-auto text-gray-200 dark:text-[#2e7d32] mb-10">

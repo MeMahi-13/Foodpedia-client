@@ -6,6 +6,7 @@ import AllRecipes from "../Pages/AllRecipes";
 import Home from "../Pages/Home";
 import Login from "../Pages/Login";
 import MyRecipes from "../Pages/MyRecipes";
+import NotFound from "../Pages/NotFound";
 import RecipeDetails from "../Pages/RecipeDetails";
 import Register from "../Pages/Register";
 import PrivateRoute from "../Provider/PrivateRoute";
@@ -14,10 +15,14 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <HomeLayout />,
+    errorElement: <NotFound />, 
     children: [
       {
         index: true,
-        loader: () => fetch("https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes"),
+        loader: () =>
+          fetch(
+            "https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes"
+          ),
         element: <Home />,
       },
       {
@@ -29,15 +34,15 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "/recipe/:id",
+        path: "recipe/:id", 
         element: <RecipeDetails />,
       },
       {
-        path: "/allRecipes",
+        path: "allRecipes",
         element: <AllRecipes />,
       },
       {
-        path: "/myRecipes",
+        path: "myRecipes",
         element: (
           <PrivateRoute>
             <MyRecipes />
@@ -49,15 +54,21 @@ export const router = createBrowserRouter([
   {
     path: "/auth",
     element: <AuthLayout />,
+    errorElement: <NotFound />, 
     children: [
       {
-        path: "/auth/login",
+        path: "login", 
         element: <Login />,
       },
       {
-        path: "/auth/register",
+        path: "register",
         element: <Register />,
       },
     ],
+  },
+  
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
