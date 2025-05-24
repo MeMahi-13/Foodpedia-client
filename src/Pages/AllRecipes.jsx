@@ -6,19 +6,28 @@ const AllRecipes = () => {
   useTitle("Foodpedia | AllRecipe");
 
   const [recipes, setRecipes] = useState([]);
-  const [cuisineFilter, setCuisineFilter] = useState("All");
   const [filteredRecipes, setFilteredRecipes] = useState([]);
+  const [cuisineFilter, setCuisineFilter] = useState("All");
 
+  // Fetch recipes and apply filter in one place
   useEffect(() => {
     fetch('https://dishcovery-server-workmohima-2377-mohima-chowdhurys-projects.vercel.app/recipes')
       .then(res => res.json())
       .then(data => {
         const sorted = data.sort((a, b) => (b.likes || 0) - (a.likes || 0));
         setRecipes(sorted);
+        // Immediately apply the current filter after loading
+        if (cuisineFilter === "All") {
+          setFilteredRecipes(sorted);
+        } else {
+          const filtered = sorted.filter(recipe => recipe.cuisine === cuisineFilter);
+          setFilteredRecipes(filtered);
+        }
       })
       .catch(err => console.error(err));
-  }, []);
+  }, []); // Only on mount
 
+  // Refilter when cuisineFilter changes
   useEffect(() => {
     if (cuisineFilter === "All") {
       setFilteredRecipes(recipes);
@@ -26,7 +35,7 @@ const AllRecipes = () => {
       const filtered = recipes.filter(recipe => recipe.cuisine === cuisineFilter);
       setFilteredRecipes(filtered);
     }
-  }, [cuisineFilter, recipes]);
+  }, [cuisineFilter]); // Only when cuisine changes
 
   return (
     <section className="dark:bg-black px-6 md:px-20 py-12 bg-[#F9FFF3] min-h-screen">
