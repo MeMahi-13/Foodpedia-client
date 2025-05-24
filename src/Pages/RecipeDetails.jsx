@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import useTitle from "../Components/useTitle";
 
 const RecipeDetails = () => {
+        useTitle("Foodpedia | RecipeDetails");
     const { id } = useParams();
     const [recipe, setRecipe] = useState(null);
     const [loading, setLoading] = useState(true);
