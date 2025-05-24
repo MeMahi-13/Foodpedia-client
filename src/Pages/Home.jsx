@@ -8,7 +8,7 @@ const Home = () => {
   console.log(recipes);
 
   return (
-    <div className="bg-white text-black dark:bg-blue-950 dark:text-white px-4 py-6">
+    <div className="bg-white text-black dark:bg-blue-950 dark:text-white">
         <Banner/>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {recipes.map((recipe) => (
