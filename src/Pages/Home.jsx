@@ -31,7 +31,8 @@ const Home = () => {
       </div>
 
       {/* Why Choose Us Section */}
-      <section className="py-12 px-6 md:px-20 bg-[#E8F5E9] dark:bg-[#1a1f1c] text-center transition-all duration-500">
+      <div className="">
+      <section className="py-20 px-6 md:px-20 bg-[#E8F5E9] dark:bg-[#36704d] text-center transition-all duration-500">
         <h2 className="text-3xl font-bold text-[#2E7D32] dark:text-[#A5D6A7] mb-6">
           Why Choose Our Recipe Book?
         </h2>
@@ -44,8 +45,8 @@ const Home = () => {
             { title: "Verified Recipes", desc: "Every recipe is tested and reviewed." },
             { title: "Easy to Use", desc: "Clean design and fast search experience." }
           ].map((item, index) => (
-            <div key={index} className="bg-white dark:bg-[#2e3130] text-black dark:text-white p-6 rounded-lg shadow-md w-60 transition-colors">
-              <h3 className="text-xl font-semibold text-[#388E3C] dark:text-[#A5D6A7] mb-2">
+            <div key={index} className="bg-white dark:bg-[#68cb61] text-black dark:text-white p-6 rounded-full shadow-md w-60 transition-colors">
+              <h3 className="text-2xl font-bold text-[#ffffff] dark:text-[#eaff00] mb-2">
                 {item.title}
               </h3>
               <p>{item.desc}</p>
@@ -53,8 +54,9 @@ const Home = () => {
           ))}
         </div>
       </section>
+      </div>
 
-      {/* Community Section */}
+      {/* Community Section */}<div className="">
       <section className="py-16 px-6 md:px-20 bg-[#0e2417] dark:bg-[#c8e6c9] text-white dark:text-[#1a3b2e] text-center transition-all duration-500">
         <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-[#A5D6A7] dark:text-[#1B5E20]">
           Join Our Cooking Community
@@ -82,11 +84,9 @@ const Home = () => {
         </div>
 
         <div className="mt-10">
-          <button className="bg-[#2E7D32] hover:bg-[#1B5E20] dark:bg-[#388e3c] dark:hover:bg-[#2e7d32] text-white font-semibold py-3 px-6 rounded-full transition-shadow hover:shadow-lg">
-            Start Sharing Now
-          </button>
         </div>
       </section>
+      </div>
     </div>
   );
 };
